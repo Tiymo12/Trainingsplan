@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>Trainingsplan Tracker</title>
+<style>
+:root{--bg:#07101f;--card:#101d31;--card2:#0b1728;--line:#263a58;--txt:#f5f7fb;--muted:#9eb0c5;--blue:#68b7ff;--green:#6ee7ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:850px;margin:auto;padding:14px 12px 80px}header{position:sticky;top:0;z-index:5;background:rgba(7,16,31,.96);padding:8px 0 12px}h1{font-size:1.45rem;margin:4px 0}.lead{color:var(--muted);font-size:.86rem;margin:0 0 10px}.weekbar{display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;margin-top:10px}.weekbar button,.todaybtn{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.35rem;font-weight:900}.weekbar div{text-align:center}.weekbar span{display:block;color:var(--muted);font-size:.7rem}.weekbar strong{display:block;margin-top:2px}.todaybtn{width:100%;font-size:.82rem;margin-top:7px}.date{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:0 12px;font-size:16px;color-scheme:dark}.tabs{display:flex;gap:7px;overflow:auto;padding-top:10px}.daybtn{min-width:70px;height:50px;line-height:1.08;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:800}.daybtn small{display:block;font-size:.67rem;font-weight:600;color:var(--muted);margin-top:3px}.daybtn.active small{color:#d8ecff}.daybtn.active{border-color:var(--blue);background:#173456}.day-panel{display:none}.day-panel.active{display:block}section>h2{font-size:1.05rem;margin:20px 2px 9px}.exercise{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:11px}.exercise h3{margin:0;font-size:1rem}.exercise p{margin:4px 0 12px;color:var(--muted);font-size:.8rem}.set-row{display:grid;grid-template-columns:38px 1fr 1fr 44px;gap:7px;align-items:end;margin-top:9px}.setno{height:48px;border-radius:11px;background:#14253e;display:grid;place-items:center;font-weight:900;color:var(--blue)}label>span{display:block;font-size:.68rem;color:var(--muted);margin:0 0 4px 2px}.inputwrap{position:relative}.inputwrap input{width:100%;height:48px;border:1px solid var(--line);border-radius:11px;background:#071426;color:var(--txt);padding:0 35px 0 9px;font-size:16px;font-weight:700}.inputwrap b{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:.68rem;color:var(--muted)}.done{height:48px}.done input{position:absolute;opacity:0}.done span{height:48px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;font-size:1.25rem;color:#596b82;margin:0}.done input:checked+span{background:rgba(110,231,173,.15);border-color:var(--green);color:var(--green)}.previous-set{grid-column:2/5;font-size:.68rem;color:var(--muted);padding:1px 2px 4px}.previous-set b{color:#c7d8ea}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.actions button{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:700}.notice{padding:11px;border:1px solid #3a587e;background:#10233e;border-radius:12px;color:#c9ddf4;font-size:.8rem;line-height:1.4;margin-top:12px}@media(max-width:440px){.set-row{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 40px;gap:5px}.app{padding-left:8px;padding-right:8px}.exercise{padding:10px}}
+</style></head><body><div class="app"><header><h1>Trainingsplan Tracker</h1><p class="lead">Gewicht und Wiederholungen pro Satz – Laufzeit und Sprints bei den Laufeinheiten.</p><div class="weekbar"><button id="prevWeek" type="button">‹</button><div><span>Trainingswoche</span><strong id="weekLabel"></strong></div><button id="nextWeek" type="button">›</button></div><button class="todaybtn" id="thisWeek" type="button">Aktuelle Woche</button><input class="date" id="trainingDate" readonly="" type="date"/><div class="tabs"><button class="daybtn active" data-target="Montag">Mo</button><button class="daybtn" data-target="Dienstag">Di</button><button class="daybtn" data-target="Mittwoch">Mi</button><button class="daybtn" data-target="Donnerstag">Do</button><button class="daybtn" data-target="Freitag">Fr</button><button class="daybtn" data-target="Samstag">Sa</button><button class="daybtn" data-target="Sonntag">So</button></div></header>
+<div class="notice">Wähle oben die Trainingswoche. Jeder Wochentag erhält automatisch sein konkretes Datum. Die Werte der Vorwoche werden direkt unter jedem Satz angezeigt.</div>
+<main><div class="day-panel active" data-day="Montag"><section><h2>Oberkörper – Kraft &amp; Masse</h2><article class="exercise"><h3>T-Bar Row</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|t-bar-row|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|t-bar-row|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|t-bar-row|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|t-bar-row|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|t-bar-row|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|t-bar-row|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|t-bar-row|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|t-bar-row|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|t-bar-row|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|t-bar-row|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|t-bar-row|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|t-bar-row|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Latzug</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|latzug|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|latzug|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|latzug|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|latzug|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|latzug|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|latzug|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|latzug|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|latzug|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|latzug|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|latzug|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|latzug|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|latzug|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Brustdrücken</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|brustdruecken|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|brustdruecken|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|brustdruecken|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|brustdruecken|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|brustdruecken|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|brustdruecken|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|brustdruecken|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|brustdruecken|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|brustdruecken|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|brustdruecken|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|brustdruecken|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|brustdruecken|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Seitheben</h3><p>3 Arbeitssätze</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|seitheben|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|seitheben|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|seitheben|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|seitheben|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|seitheben|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|seitheben|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|seitheben|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|seitheben|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|seitheben|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Preachercurls</h3><p>3 Arbeitssätze</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|preachercurls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|preachercurls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|preachercurls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|preachercurls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|preachercurls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|preachercurls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|preachercurls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|preachercurls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|preachercurls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Trizepsextensions</h3><p>3 Arbeitssätze</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|trizepsextensions|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|trizepsextensions|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|trizepsextensions|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|trizepsextensions|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|trizepsextensions|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|trizepsextensions|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|trizepsextensions|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|trizepsextensions|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|trizepsextensions|2|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Sanfte Reha</h2><article class="exercise"><h3>Tibialis Raises an der Wand</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|tibialis-raises-an-der-wand|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|tibialis-raises-an-der-wand|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|tibialis-raises-an-der-wand|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Pinguin-Übung</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|pinguin-uebung|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|pinguin-uebung|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|pinguin-uebung|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Wadenheben an der Wand</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|wadenheben-an-der-wand|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|wadenheben-an-der-wand|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|wadenheben-an-der-wand|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Dehnen Wade &amp; Schienbein</h3><p>10 Minuten</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="montag|dehnen-wade-schienbein|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="montag|dehnen-wade-schienbein|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="montag|dehnen-wade-schienbein|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Dienstag"><section><h2>Lauftraining</h2><article class="exercise"><h3>Laufband</h3><p>Konstantes Laufen – Laufzeit und Sprints eintragen</p><div class="set-row">
+<div class="setno">🏃</div>
+<label><span>Laufzeit</span><div class="inputwrap"><input data-key="dienstag|laufband|0|duration" inputmode="decimal" min="0" placeholder="Min." step="0.5" type="number"/><b>Min.</b></div></label>
+<label><span>Sprints</span><div class="inputwrap"><input data-key="dienstag|laufband|0|sprints" inputmode="numeric" min="0" placeholder="Anzahl" type="number"/><b>Stk.</b></div></label>
+<label class="done"><input data-key="dienstag|laufband|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Unterkörper A</h2><article class="exercise"><h3>Beinpresse</h3><p>1 Aufwärmsatz + 3 Arbeitssätze × 10–12</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|beinpresse|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|beinpresse|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|beinpresse|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|beinpresse|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|beinpresse|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|beinpresse|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|beinpresse|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|beinpresse|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|beinpresse|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|beinpresse|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|beinpresse|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|beinpresse|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Leg Curls</h3><p>3 × 12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|leg-curls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|leg-curls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|leg-curls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|leg-curls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|leg-curls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|leg-curls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|leg-curls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|leg-curls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|leg-curls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Reverse Nordic Curls</h3><p>3 × 8</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|reverse-nordic-curls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|reverse-nordic-curls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|reverse-nordic-curls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|reverse-nordic-curls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Wadenheben stehend</h3><p>3 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|wadenheben-stehend|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|wadenheben-stehend|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|wadenheben-stehend|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|wadenheben-stehend|2|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Schwerer Reha-Block</h2><article class="exercise"><h3>Tibialis Raises mit Band</h3><p>3 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|tibialis-raises-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|tibialis-raises-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|tibialis-raises-mit-band|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|tibialis-raises-mit-band|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Inversion mit Band</h3><p>2 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|inversion-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|inversion-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|inversion-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|inversion-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|inversion-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|inversion-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Eversion mit Band</h3><p>2 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|eversion-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|eversion-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|eversion-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|eversion-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|eversion-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|eversion-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Coolpack / Dehnen / Faszienrolle</h3><p>12–15 Minuten</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="dienstag|coolpack-dehnen-faszienrolle|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="dienstag|coolpack-dehnen-faszienrolle|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="dienstag|coolpack-dehnen-faszienrolle|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Mittwoch"><section><h2>Oberkörper – Schulter &amp; Brust</h2><article class="exercise"><h3>T-Bar Row</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|t-bar-row|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|t-bar-row|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|t-bar-row|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|t-bar-row|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|t-bar-row|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Latzug</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|latzug|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|latzug|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|latzug|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|latzug|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|latzug|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|latzug|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|latzug|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|latzug|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|latzug|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|latzug|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|latzug|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|latzug|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Schulterdrücken</h3><p>1 Aufwärmsatz + 3 Arbeitssätze</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|schulterdruecken|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|schulterdruecken|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|schulterdruecken|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|schulterdruecken|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|schulterdruecken|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Chest Flys / Kabelzug-Flys</h3><p>3 × 12–15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|chest-flys-kabelzug-flys|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|chest-flys-kabelzug-flys|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|chest-flys-kabelzug-flys|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|chest-flys-kabelzug-flys|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Preachercurls</h3><p>3 × 10–12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|preachercurls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|preachercurls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|preachercurls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|preachercurls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Trizepsextensions</h3><p>3 × 10–12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|trizepsextensions|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|trizepsextensions|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|trizepsextensions|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|trizepsextensions|2|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Sanfte Reha</h2><article class="exercise"><h3>Einbeinige Wade</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|einbeinige-wade|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|einbeinige-wade|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|einbeinige-wade|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Tibialis Raises</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|tibialis-raises|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|tibialis-raises|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|tibialis-raises|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Pinguin-Übung</h3><p>1 × 20</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|pinguin-uebung|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|pinguin-uebung|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|pinguin-uebung|0|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Dehnen</h3><p>10 Minuten</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="mittwoch|dehnen|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="mittwoch|dehnen|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="mittwoch|dehnen|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Donnerstag"><section><h2>Lauftraining</h2><article class="exercise"><h3>Laufband</h3><p>Konstantes Laufen – Laufzeit und Sprints eintragen</p><div class="set-row">
+<div class="setno">🏃</div>
+<label><span>Laufzeit</span><div class="inputwrap"><input data-key="donnerstag|laufband|0|duration" inputmode="decimal" min="0" placeholder="Min." step="0.5" type="number"/><b>Min.</b></div></label>
+<label><span>Sprints</span><div class="inputwrap"><input data-key="donnerstag|laufband|0|sprints" inputmode="numeric" min="0" placeholder="Anzahl" type="number"/><b>Stk.</b></div></label>
+<label class="done"><input data-key="donnerstag|laufband|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Unterkörper B</h2><article class="exercise"><h3>Beinpresse</h3><p>1 Aufwärmsatz + 3 Arbeitssätze × 10–12</p><div class="set-row">
+<div class="setno">W</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|beinpresse|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|beinpresse|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|beinpresse|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|beinpresse|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|beinpresse|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Leg Curls</h3><p>3 × 12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|leg-curls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|leg-curls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|leg-curls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|leg-curls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Reverse Nordic Curls</h3><p>3 × 8</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|reverse-nordic-curls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|reverse-nordic-curls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|reverse-nordic-curls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|reverse-nordic-curls|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Wadenheben sitzend</h3><p>3 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|wadenheben-sitzend|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|wadenheben-sitzend|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|wadenheben-sitzend|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|wadenheben-sitzend|2|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Schwerer Reha-Block</h2><article class="exercise"><h3>Tibialis Raises mit Band</h3><p>3 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|tibialis-raises-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|tibialis-raises-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|tibialis-raises-mit-band|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|tibialis-raises-mit-band|2|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Inversion mit Band</h3><p>2 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|inversion-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|inversion-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|inversion-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|inversion-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|inversion-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|inversion-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Eversion mit Band</h3><p>2 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|eversion-mit-band|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|eversion-mit-band|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|eversion-mit-band|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|eversion-mit-band|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|eversion-mit-band|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|eversion-mit-band|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Coolpack / Dehnen / Faszienrolle</h3><p>12–15 Minuten</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="donnerstag|coolpack-dehnen-faszienrolle|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="donnerstag|coolpack-dehnen-faszienrolle|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="donnerstag|coolpack-dehnen-faszienrolle|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Freitag"><section><h2>Arm- &amp; Schulter-Turbo</h2><article class="exercise"><h3>Seitheben</h3><p>4 × 12–15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|seitheben|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|seitheben|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|seitheben|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|seitheben|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|seitheben|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|seitheben|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|seitheben|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|seitheben|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|seitheben|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">4</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|seitheben|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|seitheben|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|seitheben|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Trizepsextensions</h3><p>4 × 10–12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|trizepsextensions|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|trizepsextensions|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|trizepsextensions|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">4</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|trizepsextensions|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|trizepsextensions|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Preachercurls</h3><p>4 × 10–12</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|preachercurls|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|preachercurls|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|preachercurls|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|preachercurls|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|preachercurls|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|preachercurls|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|preachercurls|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|preachercurls|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|preachercurls|2|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">4</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|preachercurls|3|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|preachercurls|3|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|preachercurls|3|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Face Pulls / vorgebeugtes Seitheben</h3><p>3 × 15</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|1|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">3</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|2|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|2|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|face-pulls-vorgebeugtes-seitheben|2|done" type="checkbox"/><span>✓</span></label>
+</div></article></section><section><h2>Reha-Intensivblock</h2><article class="exercise"><h3>Einbeinige Wade</h3><p>2 × maximal</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|einbeinige-wade|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|einbeinige-wade|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|einbeinige-wade|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|einbeinige-wade|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|einbeinige-wade|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|einbeinige-wade|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Tibialis Raises</h3><p>2 × maximal</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|tibialis-raises|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|tibialis-raises|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|tibialis-raises|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|tibialis-raises|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|tibialis-raises|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|tibialis-raises|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Pinguin-Übung</h3><p>2 × maximal</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|pinguin-uebung|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|pinguin-uebung|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|pinguin-uebung|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|pinguin-uebung|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|pinguin-uebung|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|pinguin-uebung|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Wadenheben an der Wand</h3><p>2 × maximal</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|wadenheben-an-der-wand|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|wadenheben-an-der-wand|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|wadenheben-an-der-wand|0|done" type="checkbox"/><span>✓</span></label>
+</div><div class="set-row">
+<div class="setno">2</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|wadenheben-an-der-wand|1|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|wadenheben-an-der-wand|1|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|wadenheben-an-der-wand|1|done" type="checkbox"/><span>✓</span></label>
+</div></article><article class="exercise"><h3>Dehnen &amp; Faszienrolle</h3><p>Abschluss</p><div class="set-row">
+<div class="setno">1</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="freitag|dehnen-faszienrolle|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="freitag|dehnen-faszienrolle|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="freitag|dehnen-faszienrolle|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Samstag"><section><h2>Regeneration</h2><article class="exercise"><h3>Ruhetag</h3><p>Kein Gym, kein Laufen, keine Reha</p><div class="set-row">
+<div class="setno">✓</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="samstag|ruhetag|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="samstag|ruhetag|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="samstag|ruhetag|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div><div class="day-panel" data-day="Sonntag"><section><h2>Regeneration</h2><article class="exercise"><h3>Ruhetag</h3><p>Kein Gym, kein Laufen, keine Reha</p><div class="set-row">
+<div class="setno">✓</div>
+<label><span>Gewicht</span><div class="inputwrap"><input data-key="sonntag|ruhetag|0|kg" inputmode="decimal" placeholder="kg" step="0.5" type="number"/><b>kg</b></div></label>
+<label><span>Wiederholungen</span><div class="inputwrap"><input data-key="sonntag|ruhetag|0|reps" inputmode="numeric" placeholder="Wdh." type="number"/><b>Wdh.</b></div></label>
+<label class="done"><input data-key="sonntag|ruhetag|0|done" type="checkbox"/><span>✓</span></label>
+</div></article></section></div></main><div class="actions"><button id="export">Backup kopieren</button><button id="clear">Tag löschen</button></div></div>
+<script>
+(function(){
+var date=document.getElementById('trainingDate');
+var weekLabel=document.getElementById('weekLabel');
+var dayNames=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+var shortNames=['Mo','Di','Mi','Do','Fr','Sa','So'];
+var currentMonday=startOfWeek(new Date());
+var selectedDayIndex=Math.max(0,Math.min(6,(new Date().getDay()+6)%7));
+
+function pad(n){return String(n).padStart(2,'0')}
+function toISO(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function startOfWeek(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());var day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(12,0,0,0);return x}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function formatShort(d){return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'}
+function formatRange(){var sun=addDays(currentMonday,6);return pad(currentMonday.getDate())+'.'+pad(currentMonday.getMonth()+1)+'.'+currentMonday.getFullYear()+' – '+pad(sun.getDate())+'.'+pad(sun.getMonth()+1)+'.'+sun.getFullYear()}
+function storeKey(el, iso){return 'trainingTrackerV3|'+iso+'|'+el.getAttribute('data-key')}
+function legacyKey(el, iso){return 'trainingTrackerV2|'+iso+'|'+el.getAttribute('data-key')}
+function getStored(el, iso){var v=localStorage.getItem(storeKey(el,iso));if(v===null)v=localStorage.getItem(legacyKey(el,iso));return v}
+
+function ensurePreviousLabels(){
+ document.querySelectorAll('.set-row').forEach(function(row){
+  if(row.querySelector('.previous-set'))return;
+  var info=document.createElement('div');info.className='previous-set';row.appendChild(info);
+ });
+}
+function updatePreviousValues(){
+ var prevISO=toISO(addDays(currentMonday,selectedDayIndex-7));
+ document.querySelectorAll('.day-panel.active .set-row').forEach(function(row){
+  var info=row.querySelector('.previous-set');
+  if(!info)return;
+  var duration=row.querySelector('[data-key$="|duration"]');
+  var sprints=row.querySelector('[data-key$="|sprints"]');
+  if(duration&&sprints){
+   var oldDuration=getStored(duration,prevISO)||'–';
+   var oldSprints=getStored(sprints,prevISO)||'–';
+   info.innerHTML='Vorwoche: <b>'+oldDuration+' Min. · '+oldSprints+' Sprints</b>';
+   return;
+  }
+  var kg=row.querySelector('[data-key$="|kg"]');
+  var reps=row.querySelector('[data-key$="|reps"]');
+  if(!kg||!reps){info.innerHTML='';return;}
+  var oldKg=getStored(kg,prevISO)||'–';var oldReps=getStored(reps,prevISO)||'–';
+  info.innerHTML='Vorwoche: <b>'+oldKg+' kg × '+oldReps+' Wdh.</b>';
+ });
+}
+function loadFields(){
+ var iso=date.value;
+ document.querySelectorAll('[data-key]').forEach(function(el){var v=getStored(el,iso);if(el.type==='checkbox')el.checked=v==='1';else el.value=v||''});
+ updatePreviousValues();
+}
+function saveField(el){localStorage.setItem(storeKey(el,date.value),el.type==='checkbox'?(el.checked?'1':'0'):el.value)}
+function showDay(index){
+ selectedDayIndex=index;
+ document.querySelectorAll('.daybtn').forEach(function(b,i){b.classList.toggle('active',i===index)});
+ document.querySelectorAll('.day-panel').forEach(function(p,i){p.classList.toggle('active',i===index)});
+ date.value=toISO(addDays(currentMonday,index));
+ loadFields();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderWeek(){
+ weekLabel.textContent=formatRange();
+ document.querySelectorAll('.daybtn').forEach(function(btn,i){btn.innerHTML=shortNames[i]+'<small>'+formatShort(addDays(currentMonday,i))+'</small>'});
+ showDay(selectedDayIndex);
+}
+
+document.querySelectorAll('[data-key]').forEach(function(el){el.addEventListener('input',function(){saveField(el)});el.addEventListener('change',function(){saveField(el)})});
+document.querySelectorAll('.daybtn').forEach(function(btn,i){btn.addEventListener('click',function(){showDay(i)})});
+document.getElementById('prevWeek').addEventListener('click',function(){currentMonday=addDays(currentMonday,-7);renderWeek()});
+document.getElementById('nextWeek').addEventListener('click',function(){currentMonday=addDays(currentMonday,7);renderWeek()});
+document.getElementById('thisWeek').addEventListener('click',function(){currentMonday=startOfWeek(new Date());selectedDayIndex=Math.max(0,Math.min(6,(new Date().getDay()+6)%7));renderWeek()});
+document.getElementById('clear').addEventListener('click',function(){if(!confirm('Einträge für '+date.value+' löschen?'))return;var prefixes=['trainingTrackerV3|'+date.value+'|','trainingTrackerV2|'+date.value+'|'];for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);if(k&&prefixes.some(function(p){return k.indexOf(p)===0}))localStorage.removeItem(k)}loadFields()});
+document.getElementById('export').addEventListener('click',function(){var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf('trainingTrackerV3|')===0||k.indexOf('trainingTrackerV2|')===0))data[k]=localStorage.getItem(k)}var text=JSON.stringify(data);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){alert('Backup kopiert')});else prompt('Backup kopieren:',text)});
+ensurePreviousLabels();
+renderWeek();
+})();
+</script></body></html>
